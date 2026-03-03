@@ -24,7 +24,7 @@ public class Calculator {
 
                 System.out.print("연산자를 입력하세요 (+, -, *, /, %, ^, sqrt): ");
                 String operator = scanner.next();
-                if(!CheckIsOperator(operator)) {
+                if (!CheckIsOperator(operator)) {
                     System.out.println("잘못된 연산자입니다.");
                     continue;
                 }
@@ -33,6 +33,13 @@ public class Calculator {
                 if (!operator.equals("sqrt")) {
                     System.out.print("두 번째 숫자를 입력하세요: ");
                     secondNum = scanner.nextDouble();
+
+                    if (operator.equals("/") || operator.equals("%")) {
+                        if (secondNum == 0) {
+                            System.out.println("0 으로 나눌 수 없습니다.");
+                            continue;
+                        }
+                    }
                 }
 
                 // 연산 로직 구현
@@ -63,7 +70,7 @@ public class Calculator {
                 }
 
                 // 결과 출력
-                if(operator.equals("sqrt")) {
+                if (operator.equals("sqrt")) {
                     System.out.println("결과: " + firstNum + " " + operator + " = " + result);
                 }
                 else {
