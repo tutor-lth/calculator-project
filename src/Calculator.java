@@ -1,7 +1,11 @@
+import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 public class Calculator {
+
+    private static ArrayList<String> historyList = new ArrayList<>();
 
     private static boolean CheckIsOperator(String operator) {
         return operator.equals("+") || operator.equals("-") || operator.equals("*")
@@ -80,6 +84,9 @@ public class Calculator {
                 else {
                     System.out.println("결과: " + firstNum + " " + operator + " " + secondNum + " = " + result);
                 }
+
+                // 연산 기록 보관
+                historyList.add(firstNum + " " + operator + " " + secondNum + " = " + result);
 
                 // 반복 처리 - y 또는 n 응답이 나올 때까지 입력받음
                 System.out.print("계속 계산하시겠습니까? (y/n): ");
