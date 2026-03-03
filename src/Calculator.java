@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Calculator {
@@ -87,10 +88,11 @@ public class Calculator {
 
                 // 반복 처리 - y 또는 n 응답이 나올 때까지 입력받음
                 System.out.print("계속 계산하시겠습니까? (y/n): ");
-                String continueStr = scanner.nextLine();
+                String continueStr = scanner.next();
+                continueStr = continueStr.toLowerCase();
                 while (!CheckContinueCalc(continueStr)) {
                     System.out.print("다시 입력해주세요. (y/n): ");
-                    continueStr = scanner.nextLine();
+                    continueStr = scanner.next();
                 }
 
                 // n 이면 계산 종료
