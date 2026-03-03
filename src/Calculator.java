@@ -9,6 +9,10 @@ public class Calculator {
                 || operator.equals("sqrt");
     }
 
+    private static boolean CheckContinueCalc(String continueStr) {
+        return continueStr.equals("y") || continueStr.equals("n");
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean continueCalc = true;
@@ -77,7 +81,18 @@ public class Calculator {
                     System.out.println("결과: " + firstNum + " " + operator + " " + secondNum + " = " + result);
                 }
 
-                break;
+                // 반복 처리 - y 또는 n 응답이 나올 때까지 입력받음
+                System.out.print("계속 계산하시겠습니까? (y/n): ");
+                String continueStr = scanner.nextLine();
+                while (!CheckContinueCalc(continueStr)) {
+                    System.out.print("다시 입력해주세요. (y/n): ");
+                    continueStr = scanner.nextLine();
+                }
+
+                // n 이면 계산 종료
+                if (continueStr.equals("n")) {
+                    continueCalc = false;
+                }
 
             } catch (InputMismatchException e) {
                 System.out.println("숫자를 입력해주세요.");
