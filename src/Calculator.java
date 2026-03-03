@@ -60,7 +60,12 @@ public class Calculator {
                 }
 
                 // 결과 출력
-                System.out.println("결과: " + firstNum + " " + operator + " " + secondNum + " = " + result);
+                if(operator.equals("sqrt")) {
+                    System.out.println("결과: " + firstNum + " " + operator + " = " + result);
+                }
+                else {
+                    System.out.println("결과: " + firstNum + " " + operator + " " + secondNum + " = " + result);
+                }
 
                 break;
 
