@@ -2,6 +2,13 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Calculator {
+
+    private static boolean CheckIsOperator(String operator) {
+        return operator.equals("+") || operator.equals("-") || operator.equals("*")
+                || operator.equals("/") || operator.equals("%") || operator.equals("^")
+                || operator.equals("sqrt");
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean continueCalc = true;
@@ -17,6 +24,10 @@ public class Calculator {
 
                 System.out.print("연산자를 입력하세요 (+, -, *, /, %, ^, sqrt): ");
                 String operator = scanner.next();
+                if(!CheckIsOperator(operator)) {
+                    System.out.println("잘못된 연산자입니다.");
+                    continue;
+                }
 
                 System.out.print("두 번째 숫자를 입력하세요: ");
                 double secondNum = scanner.nextDouble();
