@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Calculator {
 
-    private static ArrayList<String> historyList = new ArrayList<>();
+    private static final ArrayList<String> historyList = new ArrayList<>();
 
     private static boolean CheckIsOperator(String operator) {
         return operator.equals("+") || operator.equals("-") || operator.equals("*")
