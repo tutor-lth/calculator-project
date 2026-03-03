@@ -29,8 +29,11 @@ public class Calculator {
                     continue;
                 }
 
-                System.out.print("두 번째 숫자를 입력하세요: ");
-                double secondNum = scanner.nextDouble();
+                double secondNum = 1.0;
+                if (!operator.equals("sqrt")) {
+                    System.out.print("두 번째 숫자를 입력하세요: ");
+                    secondNum = scanner.nextDouble();
+                }
 
                 // 연산 로직 구현
                 switch (operator) {
