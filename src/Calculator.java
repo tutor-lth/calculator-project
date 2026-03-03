@@ -1,13 +1,90 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Calculator {
 
+    private double currentResult;
+    private boolean hasPreviousResult;
+    private List<Double> results;
+
+    public Calculator() {
+        currentResult = 0;
+        hasPreviousResult = false;
+        this.results = new ArrayList<>();
+    }
+
+    public double calculate(double first, String operator, double second) {
+        currentResult = operate(first, operator, second);
+        results.add(currentResult);
+        hasPreviousResult = true;
+        return currentResult;
+    }
+
+    // 사칙연산 - 반복 빼내기
+    private double operate(double first, String operator, double second) {
+        switch (operator) {
+            case "+":
+                return first + second;
+            case "-":
+                return first - second;
+            case "*":
+                return first * second;
+            case "/":
+                if (second == 0) {
+                    throw new ArithmeticException("0으로 나눌 수 없습니다.");
+                }
+                return first / second;
+            default:
+                throw new IllegalArgumentException("잘못된 연산자입니다.");
+        }
+    }
+
+    public List<Double> getResults() {
+        return results;
+    }
+
+    public double getCurrentResult() {
+        return currentResult;
+    }
+
+    public boolean hasPreviousResult() {
+        return hasPreviousResult;
+    }
+
+
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        Calculator calculator = new Calculator();
 
-        System.out.println("=== Java 계산기 ===");
+        while (true) {
+            try{
+                if(calculator.hasPreviousResult()){
+                    System.out.print("이전 결과(" + calculator.getCurrentResult() + ")를 사용하시겠습니까? (y/n): ");
+                    String answer = scanner.next();
+                    if (answer.equalsIgnoreCase("y")) {
+                        System.out.print("연산자: ");
+                        String operator = scanner.next();
 
-        System.out.println("계산기를 종료합니다.");
+                        System.out.print("숫자: ");
+                        double number = scanner.nextDouble();
+
+                        double result = calculator.calculateWithPreviousResult(operator, number);
+                        System.out.println("결과: " + result);
+                        System.out.println("전체 결과 목록: " + calculator.getResults());
+                        System.out.println();
+                        continue;
+                    }
+                }
+
+            }
+            catch(Exception e){
+
+            }
+            System.out.println("=== Java 계산기 ===");
+        }
+
         scanner.close();
     }
 
