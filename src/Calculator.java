@@ -1,4 +1,4 @@
-import java.util.InputMismatchException; // 추가됨
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Calculator {
@@ -6,15 +6,27 @@ public class Calculator {
         Scanner scanner = new Scanner(System.in);
         System.out.println("=== Java 계산기 ===");
 
-        while (true) {
-            try { // 에러 방어막 시작
-                System.out.print("\n첫 번째 숫자를 입력하세요: ");
-                double num1 = scanner.nextDouble();
+        double num1 = 0;
+        boolean usePrevious = false; // 이전 결과 사용 여부 스위치 추가
 
-                System.out.print("연산자를 입력하세요 (+, -, *, /): ");
+        while (true) {
+            try {
+                // 이전 결과 사용 여부에 따라 질문을 다르게 함
+                if (!usePrevious) {
+                    System.out.print("\n첫 번째 숫자를 입력하세요: ");
+                    num1 = scanner.nextDouble();
+                    System.out.print("연산자를 입력하세요 (+, -, *, /): ");
+                } else {
+                    System.out.print("연산자 (+, -, *, /): ");
+                }
+
                 String operator = scanner.next();
 
-                System.out.print("두 번째 숫자를 입력하세요: ");
+                if (!usePrevious) {
+                    System.out.print("두 번째 숫자를 입력하세요: ");
+                } else {
+                    System.out.print("숫자: ");
+                }
                 double num2 = scanner.nextDouble();
 
                 double result = 0;
@@ -27,32 +39,40 @@ public class Calculator {
                 } else if (operator.equals("*")) {
                     result = num1 * num2;
                 } else if (operator.equals("/")) {
-                    // 0으로 나누기 방어 로직 추가
                     if (num2 == 0) {
-                        System.out.println("⚠️ 오류: 0으로 나눌 수 없습니다.");
+                        System.out.println("오류: 0으로 나눌 수 없습니다.");
                         validOperation = false;
                     } else {
                         result = num1 / num2;
                     }
                 } else {
-                    // 잘못된 연산자 방어 로직 추가
-                    System.out.println("⚠️ 오류: 지원하지 않는 연산자입니다.");
+                    System.out.println("오류: 지원하지 않는 연산자입니다.");
                     validOperation = false;
                 }
 
+                // 결과 출력 및 이전 결과 사용 여부 묻기
                 if (validOperation) {
-                    System.out.println("결과: " + num1 + " " + operator + " " + num2 + " = " + result);
+                    if (!usePrevious) {
+                        System.out.println("결과: " + num1 + " " + operator + " " + num2 + " = " + result);
+                    } else {
+                        System.out.println("결과: " + result);
+                    }
+
+                    System.out.print("\n이전 결과(" + result + ")를 사용하시겠습니까? (y/n, 종료는 exit): ");
+                    String choice = scanner.next();
+
+                    if (choice.equalsIgnoreCase("exit")) {
+                        break;
+                    } else if (choice.equalsIgnoreCase("y")) {
+                        num1 = result;
+                        usePrevious = true;
+                    } else {
+                        usePrevious = false;
+                    }
                 }
 
-                System.out.print("계속 계산하시겠습니까? (y/n): ");
-                String choice = scanner.next();
-                if (choice.equalsIgnoreCase("n")) {
-                    break;
-                }
-
-                // 문자를 입력했을 때의 방어 로직 추가
             } catch (InputMismatchException e) {
-                System.out.println("⚠️ 오류: 숫자를 입력해주세요.");
+                System.out.println("오류: 숫자를 입력해주세요.");
                 scanner.nextLine();
             }
         }
