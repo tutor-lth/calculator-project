@@ -1,6 +1,5 @@
 import java.util.ArrayList;
 import java.util.InputMismatchException;
-import java.util.List;
 import java.util.Scanner;
 
 public class Calculator {
@@ -17,13 +16,11 @@ public class Calculator {
         return continueStr.equals("y") || continueStr.equals("n");
     }
 
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+    private static void Calculate(Scanner scanner) {
         boolean continueCalc = true;
-
-        System.out.println("=== Java 계산기 ===");
         while(continueCalc)
         {
+            System.out.println("=== Java 계산기 ===");
             try {
                 double result = 0.0;
 
@@ -104,9 +101,44 @@ public class Calculator {
             } catch (InputMismatchException e) {
                 System.out.println("숫자를 입력해주세요.");
                 scanner.nextLine(); // 잘못된 입력 제거
-                continue;
             }
         }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        boolean inProgress = true;
+        while (inProgress) {
+            System.out.println("=== 계산기 메뉴 ===");
+            System.out.println("1. 계산하기");
+            System.out.println("2. 계산 이력 보기");
+            System.out.println("3. 이력 지우기");
+            System.out.println("0. 종료");
+
+            System.out.print("선택: ");
+            var selectMenu = scanner.nextInt();
+
+            switch (selectMenu) {
+                case 1:
+                    Calculate(scanner);
+                    break;
+                case 2:
+                    System.out.println("=== 계산 이력 ===");
+                    for (var data : historyList) {
+                        System.out.println(data);
+                    }
+                    break;
+                case 3:
+                    historyList.clear();
+                    System.out.println("이력 지우기 완료");
+                    break;
+                default:
+                    inProgress = false;
+                    break;
+            }
+        }
+
         System.out.println("계산기를 종료합니다.");
         scanner.close();
     }
