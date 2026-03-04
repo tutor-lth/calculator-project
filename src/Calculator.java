@@ -126,44 +126,61 @@ public class Calculator {
                                         System.out.print("연산자를 입력하세요 (+, -, *, /, %, ^, sqrt): ");
                                         String operator = scanner.next();
 
-                                        System.out.print("숫자를 입력하세요: ");
-                                        double number = scanner.nextDouble();
-
                                         double prev = calculator.getCurrentResult();
-                                        double result = calculator.calculateWithPreviousResult(operator, number);
 
-                                        System.out.println("결과: " + prev + " " + operator + " " + number + " = " + result);
-                                        System.out.println();
+                                        if (operator.equalsIgnoreCase("sqrt")) {
+                                            // fix- sqrt는 단항 연산자: 숫자 입력 생략
+                                            double result = calculator.calculateWithPreviousResult("sqrt", 0);
+                                            System.out.println("결과: sqrt(" + prev + ") = " + result);
+                                            System.out.println();
+                                        } else {
+                                            System.out.print("숫자를 입력하세요: ");
+                                            double number = scanner.nextDouble();
+
+                                            double result = calculator.calculateWithPreviousResult(operator, number);
+                                            System.out.println("결과: " + prev + " " + operator + " " + number + " = " + result);
+                                            System.out.println();
+                                        }
                                     } else {
                                         System.out.print("첫 번째 숫자를 입력하세요: ");
                                         double first = scanner.nextDouble();
 
-                                        System.out.print("연산자를 입력하세요 (+, -, *, /): ");
+                                        System.out.print("연산자를 입력하세요 (+, -, *, /, %, ^, sqrt): ");
                                         String operator = scanner.next();
 
-                                        System.out.print("두 번째 숫자를 입력하세요: ");
-                                        double second = scanner.nextDouble();
+                                        if (operator.equalsIgnoreCase("sqrt")) {
+                                            double result = calculator.calculate(first, "sqrt", 0);
+                                            System.out.println("결과: sqrt(" + first + ") = " + result);
+                                            System.out.println();
+                                        } else {
+                                            System.out.print("두 번째 숫자를 입력하세요: ");
+                                            double second = scanner.nextDouble();
 
-                                        double result = calculator.calculate(first, operator, second);
-
-                                        System.out.println("결과: " + first + " " + operator + " " + second + " = " + result);
-                                        System.out.println();
+                                            double result = calculator.calculate(first, operator, second);
+                                            System.out.println("결과: " + first + " " + operator + " " + second + " = " + result);
+                                            System.out.println();
+                                        }
                                     }
                                 } else {
                                     // First Run (Cold Start / Base Case)
                                     System.out.print("첫 번째 숫자를 입력하세요: ");
                                     double first = scanner.nextDouble();
 
-                                    System.out.print("연산자를 입력하세요 (+, -, *, /): ");
+                                    System.out.print("연산자를 입력하세요 (+, -, *, /, %, ^, sqrt): ");
                                     String operator = scanner.next();
 
-                                    System.out.print("두 번째 숫자를 입력하세요: ");
-                                    double second = scanner.nextDouble();
+                                    if (operator.equalsIgnoreCase("sqrt")) {
+                                        double result = calculator.calculate(first, "sqrt", 0);
+                                        System.out.println("결과: sqrt(" + first + ") = " + result);
+                                        System.out.println();
+                                    } else {
+                                        System.out.print("두 번째 숫자를 입력하세요: ");
+                                        double second = scanner.nextDouble();
 
-                                    double result = calculator.calculate(first, operator, second);
-
-                                    System.out.println("결과: " + first + " " + operator + " " + second + " = " + result);
-                                    System.out.println();
+                                        double result = calculator.calculate(first, operator, second);
+                                        System.out.println("결과: " + first + " " + operator + " " + second + " = " + result);
+                                        System.out.println();
+                                    }
                                 }
 
                                 if (!isContinue(scanner)) {
