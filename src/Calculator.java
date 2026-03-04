@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -67,6 +68,8 @@ public class Calculator {
         Scanner scanner = new Scanner(System.in);
         Calculator calculator = new Calculator();
 
+        System.out.println("=== Java 계산기 ===");
+
         while (true) {
             try{
                 if(calculator.hasPreviousResult()){
@@ -103,13 +106,21 @@ public class Calculator {
 
 
             }
-            catch(Exception e){
-
+            catch (InputMismatchException e) {
+                System.out.println("숫자를 입력해주세요.");
+                scanner.nextLine(); // 잘못된 입력 제거
+                System.out.println();
+                continue;
+            } catch (ArithmeticException | IllegalArgumentException | IllegalStateException e) {
+                System.out.println(e.getMessage());
+                scanner.nextLine(); // 남아있을 수 있는 입력 제거
+                System.out.println();
             }
-            System.out.println("=== Java 계산기 ===");
+            scanner.close();
+            System.out.println("계산기를 종료합니다.");
         }
 
-        scanner.close();
+
     }
 
 
