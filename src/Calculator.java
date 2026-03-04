@@ -40,6 +40,15 @@ public class Calculator {
         }
     }
 
+    private double calculateWithPreviousResult(String operator, double number) {
+        if(!hasPreviousResult) {
+            throw new IllegalStateException("이전 결과가 없습니다.");
+        }
+        currentResult = operate(currentResult, operator, number);
+        results.add(currentResult);
+        return currentResult;
+    }
+
     public List<Double> getResults() {
         return results;
     }
@@ -77,6 +86,21 @@ public class Calculator {
                         continue;
                     }
                 }
+                System.out.print("첫 번째 숫자: ");
+                double first = scanner.nextDouble();
+
+                System.out.print("연산자: ");
+                String operator = scanner.next();
+
+                System.out.print("두 번째 숫자: ");
+                double second = scanner.nextDouble();
+
+                double result = calculator.calculate(first, operator, second);
+                System.out.println("결과: " + result);
+                System.out.println("전체 결과 목록: " + calculator.getResults());
+                System.out.println();
+
+
 
             }
             catch(Exception e){
@@ -87,5 +111,7 @@ public class Calculator {
 
         scanner.close();
     }
+
+
 
 }
