@@ -23,6 +23,7 @@ public class Calculator {
     }
 
     // 사칙연산 - 반복 빼내기
+    // 사칙연산 - 개선 (%, ^,*) 추가
     private double operate(double first, String operator, double second) {
         switch (operator) {
             case "+":
@@ -36,15 +37,29 @@ public class Calculator {
                     throw new ArithmeticException("0으로 나눌 수 없습니다.");
                 }
                 return first / second;
+            case "%":
+                if (second == 0) {
+                    throw new ArithmeticException("0으로 나눌 수 없습니다.");
+                }
+                return first % second;
+            case "^":
+                return Math.pow(first, second);
+            case "sqrt":
+                if (first < 0) {
+                    throw new ArithmeticException("음수의 제곱근은 계산할 수 없습니다.");
+                }
+                return Math.sqrt(first);
             default:
-                throw new IllegalArgumentException("잘못된 연산자입니다.");
+                throw new IllegalArgumentException("지원하지 않는 연산자입니다.");
         }
     }
 
     private double calculateWithPreviousResult(String operator, double number) {
+
         if (!hasPreviousResult) {
             throw new IllegalStateException("이전 결과가 없습니다.");
         }
+
         currentResult = operate(currentResult, operator, number);
         results.add(currentResult);
         return currentResult;
@@ -56,7 +71,6 @@ public class Calculator {
         currentResult = 0;
         hasPreviousResult = false;
     }
-
 
     public List<Double> getResults() {
         return results;
@@ -109,7 +123,7 @@ public class Calculator {
                                     String answer = scanner.next();
 
                                     if (answer.equalsIgnoreCase("y")) {
-                                        System.out.print("연산자를 입력하세요 (+, -, *, /): ");
+                                        System.out.print("연산자를 입력하세요 (+, -, *, /, %, ^, sqrt): ");
                                         String operator = scanner.next();
 
                                         System.out.print("숫자를 입력하세요: ");
