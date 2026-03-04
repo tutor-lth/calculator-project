@@ -92,7 +92,7 @@ public class Calculator {
                 System.out.print("첫 번째 숫자: ");
                 double first = scanner.nextDouble();
 
-                System.out.print("연산자: ");
+                System.out.print("연산자를 입력하세요 (+, -, *, /): ");
                 String operator = scanner.next();
 
                 System.out.print("두 번째 숫자: ");
