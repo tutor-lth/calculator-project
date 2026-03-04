@@ -93,8 +93,6 @@ public class Calculator {
         Scanner scanner = new Scanner(System.in);
         Calculator calculator = new Calculator();
 
-        System.out.println("=== Java 계산기 ===");
-
         while (true) {
             try {
                 printMenu();
