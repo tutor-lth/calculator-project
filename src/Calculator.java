@@ -72,14 +72,16 @@ public class Calculator {
 
         while (true) {
             try{
+                // 이전 계산 유지 결과
                 if(calculator.hasPreviousResult()){
                     System.out.print("이전 결과(" + calculator.getCurrentResult() + ")를 사용하시겠습니까? (y/n): ");
                     String answer = scanner.next();
+
                     if (answer.equalsIgnoreCase("y")) {
-                        System.out.print("연산자: ");
+                        System.out.print("연산자를 입력하세요 (+, -, *, /): ");
                         String operator = scanner.next();
 
-                        System.out.print("숫자: ");
+                        System.out.print("숫자를 입력하세요: ");
                         double number = scanner.nextDouble();
 
                         double result = calculator.calculateWithPreviousResult(operator, number);
@@ -87,25 +89,50 @@ public class Calculator {
                         System.out.println("전체 결과 목록: " + calculator.getResults());
                         System.out.println();
                         continue;
+                    }else{
+                        // 2) 신규 계산(First Run 아님 x)
+                        System.out.print("첫 번째 숫자를 입력하세요: ");
+                        double first = scanner.nextDouble();
+
+                        System.out.print("연산자를 입력하세요 (+, -, *, /): ");
+                        String operator = scanner.next();
+
+                        System.out.print("두 번째 숫자를 입력하세요: ");
+                        double second = scanner.nextDouble();
+
+                        double result = calculator.calculate(first, operator, second);
+
+                        System.out.println("결과: " + first + " " + operator + " " + second + " = " + result);
+                        System.out.println("전체 결과 목록: " + calculator.getResults());
+                        System.out.println();
+
                     }
+                }else {
+                    // First Run
+                    System.out.print("첫 번째 숫자를 입력하세요: ");
+                    double first = scanner.nextDouble();
+
+                    System.out.print("연산자를 입력하세요 (+, -, *, /): ");
+                    String operator = scanner.next();
+
+                    System.out.print("두 번째 숫자를 입력하세요: ");
+                    double second = scanner.nextDouble();
+
+                    double result = calculator.calculate(first, operator, second);
+
+                    System.out.println("결과: " + first  + operator  + second + " = " + result);
+                    System.out.println();
                 }
-                System.out.print("첫 번째 숫자를 입력하세요: ");
-                double first = scanner.nextDouble();
 
-                System.out.print("연산자를 입력하세요 (+, -, *, /): ");
-                String operator = scanner.next();
-
-                System.out.print("두 번째 숫자를 입력하세요: ");
-                double second = scanner.nextDouble();
-
-                double result = calculator.calculate(first, operator, second);
-
-                System.out.println("결과: " + first + " + " + operator + " + " + second + " = " + result);
-                System.out.println("전체 결과 목록: " + calculator.getResults());
+                // 4) 계속 여부 확인
+                System.out.print("계속 계산하시겠습니까? (y/n): ");
+                String cont = scanner.next();
                 System.out.println();
 
-
-
+                if (!cont.equalsIgnoreCase("y")) {
+                    System.out.println("계산기를 종료합니다.");
+                    break;
+                }
             }
             catch (InputMismatchException e) {
                 System.out.println("숫자를 입력해주세요.");
@@ -117,9 +144,9 @@ public class Calculator {
                 scanner.nextLine(); // 남아있을 수 있는 입력 제거
                 System.out.println();
             }
-            scanner.close();
-            System.out.println("계산기를 종료합니다.");
         }
+
+        scanner.close();
 
 
     }
